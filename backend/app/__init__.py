@@ -9,7 +9,8 @@ from app.extensions import (
     ma,
     migrate,
 )
-from app.models import User, Task  
+from app.models import User, Task 
+from app.routes import auth_bp, task_bp 
 
 
 def create_app():
@@ -23,9 +24,14 @@ def create_app():
     bcrypt.init_app(app)
     ma.init_app(app)
     cors.init_app(app)
+    
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(task_bp)
+    
 
     @app.route("/")
     def home():
         return {"message": "Authentication API is running"}
 
+    
     return app
